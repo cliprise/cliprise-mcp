@@ -1,0 +1,22 @@
+{
+  "name": "cliprise",
+  "version": "1.0.0",
+  "description": "Browse Cliprise models, API credits, Library, activity and private MCP results.",
+  "mcpServers": {
+    "cliprise": {
+      "httpUrl": "https://mcp.cliprise.app/mcp",
+      "trust": false,
+      "oauth": {
+        "enabled": true,
+        "clientId": "cliprise-gemini-cli",
+        "scopes": [
+          "balance:read",
+          "library:read",
+          "jobs:read",
+          "results:read",
+          "offline_access"
+        ]
+      }
+    }
+  }
+}

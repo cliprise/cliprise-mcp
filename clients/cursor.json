@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "cliprise": {
+      "url": "https://mcp.cliprise.app/mcp",
+      "auth": {
+        "CLIENT_ID": "cliprise-cursor",
+        "scopes": [
+          "balance:read",
+          "library:read",
+          "jobs:read",
+          "results:read",
+          "offline_access"
+        ]
+      }
+    }
+  }
+}

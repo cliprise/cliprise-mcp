@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "cliprise": {
+      "type": "http",
+      "url": "https://mcp.cliprise.app/mcp"
+    }
+  }
+}
