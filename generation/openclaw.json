@@ -1,0 +1,36 @@
+{
+  "mcp": {
+    "servers": {
+      "cliprise": {
+        "url": "https://mcp.cliprise.app/mcp",
+        "transport": "streamable-http",
+        "auth": "oauth",
+        "oauth": {
+          "clientMetadataUrl": "https://mcp.cliprise.app/clients/openclaw.json",
+          "redirectUrl": "http://127.0.0.1:8989/oauth/callback",
+          "scope": "balance:read library:read jobs:read results:read offline_access quotes:read jobs:create"
+        },
+        "toolFilter": {
+          "include": [
+            "search_models",
+            "get_model_schema",
+            "estimate_cost",
+            "recommend_model",
+            "get_api_balance",
+            "list_studio_items",
+            "list_api_activity",
+            "list_my_generations",
+            "get_job_status",
+            "get_job_result",
+            "list_account_models",
+            "recommend_account_model",
+            "quote_generation",
+            "generate"
+          ]
+        },
+        "connectionTimeoutMs": 30000,
+        "requestTimeoutMs": 60000
+      }
+    }
+  }
+}

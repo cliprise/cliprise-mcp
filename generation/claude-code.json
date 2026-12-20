@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "cliprise": {
+      "type": "http",
+      "url": "https://mcp.cliprise.app/mcp",
+      "oauth": {
+        "scopes": "balance:read library:read jobs:read results:read offline_access quotes:read jobs:create"
+      }
+    }
+  }
+}

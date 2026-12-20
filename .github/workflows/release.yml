@@ -1,0 +1,21 @@
+name: Publish Cliprise client settings
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  publish:
+    if: github.repository == 'cliprise/cliprise-mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - name: Publish reviewed configurations from main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(gh api repos/cliprise/cliprise-mcp/commits/main --jq .sha)" = "$GITHUB_SHA"
+          gh release create v1.0.0 --repo cliprise/cliprise-mcp --target "$GITHUB_SHA" \
+            --title "Cliprise MCP 1.0.0" \
+            --notes "Connect to Cliprise with OAuth. Choose read access or opt in to image and video generation with your own API credits. Includes settings for Codex, Claude Code, Cursor, VS Code, Gemini CLI and OpenClaw. See the [setup guide](https://github.com/cliprise/cliprise-mcp/blob/v1.0.0/README.md) for permissions, tested features and client requirements."

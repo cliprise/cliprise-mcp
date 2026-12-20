@@ -1,0 +1,3 @@
+[mcp_servers.cliprise]
+url = "https://mcp.cliprise.app/mcp"
+scopes = ["balance:read", "library:read", "jobs:read", "results:read", "offline_access", "quotes:read", "jobs:create"]

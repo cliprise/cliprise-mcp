@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "cliprise": {
+      "httpUrl": "https://mcp.cliprise.app/mcp",
+      "trust": false,
+      "oauth": {
+        "enabled": true,
+        "clientId": "cliprise-gemini-cli",
+        "scopes": [
+          "balance:read",
+          "library:read",
+          "jobs:read",
+          "results:read",
+          "offline_access",
+          "quotes:read",
+          "jobs:create"
+        ]
+      }
+    }
+  }
+}
