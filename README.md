@@ -1,6 +1,6 @@
 # Cliprise
 
-Create images and videos in an AI assistant with your [Cliprise](https://www.cliprise.app) account. Check current prices, find a compatible model and retrieve your private results from the same conversation.
+Explore image, video and voiceover options in an AI assistant with your [Cliprise](https://www.cliprise.app) account. Check current prices, find a compatible model and retrieve your private results from the same conversation.
 
 **Server** / `https://mcp.cliprise.app/mcp`
 
@@ -8,7 +8,7 @@ Create images and videos in an AI assistant with your [Cliprise](https://www.cli
 
 ## Connect your account
 
-1. Choose **Read access** to explore the catalog and retrieve results, or **Generation** to create media using your API credits.
+1. Choose **Read access** to explore the catalog and retrieve results, or **Generation** to create media using your Cliprise credits.
 2. Add one Cliprise configuration to your client. Merge the Cliprise entry into your settings and keep any unrelated servers.
 3. Sign in to Cliprise from your client. Check the requesting app, account and permissions. If you want generation, review the spending permission and set an optional maximum per request. Choose **Allow access and spending** only if you agree.
 4. Ask "Which Cliprise models can my account run? Do not create a job." On a generation connection, look for `list_account_models` in the tool activity.
@@ -28,21 +28,28 @@ These settings request generation permission. A previous read-only connection ke
 | Gemini CLI | [JSON](generation/gemini.json) | Add to user settings with the read-only extension disabled. Run `/mcp auth cliprise`. |
 | OpenClaw | [JSON](generation/openclaw.json) | Merge into your private, single-user configuration. Run `openclaw mcp login cliprise` on the same computer as the browser. The example uses a local OAuth return on port 8989. |
 
-In ChatGPT, use the generation-enabled Cliprise connection where available. If your workspace supports custom MCP servers, add the server URL above and choose OAuth. Check that the consent includes generation. Availability depends on your client, plan and workspace. Directory approval is pending submission.
+In ChatGPT, use the generation-enabled Cliprise connection where available. If your workspace supports custom MCP servers, add the server URL above and choose OAuth. Check that the consent includes generation. Availability depends on your client, plan and workspace. The directory application is still in draft.
 
 ### Try it
 
 - **Get a price** / "Quote a portrait photo of a ceramic vase in soft daylight. Do not start a job."
 - **Create a video** / "Use Cliprise to create a cinematic shot of a red sports car on the Monaco waterfront at sunrise. Use a text-to-video model. Return the private video here."
+- **Play a saved voiceover** / "Find my latest completed voiceover and retrieve the MP3 without creating a job."
 - **Recover a result** / "Find my last completed video in Cliprise History and retrieve it without starting another job."
 
-A quote checks the current API price. For edits, quoting may copy the selected image into your private Cliprise files. If a submission has an unknown outcome, check its status before issuing another request. A client may show a private download link when inline playback is unavailable.
+A quote checks the current Cliprise price. Start with text. Use reference files only for operations explicitly offered by your connection. If a submission has an unknown outcome, check its status before issuing another request. A client may show a private download link when inline playback is unavailable.
 
 ### Spending and privacy
 
-Generation uses API credits only. An available-balance approval can spend credits you add later, subject to your optional limit and the operations available to your account. An approved request can spend credits without another Cliprise prompt. Existing fixed approvals keep their limits. Connecting does not purchase credits or enable automatic purchases.
+Check the balance named on your consent screen. An available-balance approval can spend credits you add later, subject to your optional limit and the operations available to your account. An approved request can spend credits without another Cliprise prompt. Existing fixed approvals keep their limits. Connecting does not purchase credits or enable automatic purchases.
 
 The assistant receives the results you request. Use a private conversation for private media. Revoke a connection in Connected apps if you no longer want it to access your account.
+
+## Existing connections
+
+To authorize standard Cliprise credits, connect again from your client and review the new permission. Use `get_cliprise_balance` to see the eligible amount. Check whether your connection includes subscription credits only or also supports credit packs. Daily free credits are excluded. Existing API permissions and balances stay separate. There is no conversion or automatic fallback. Check the account and optional per-request limit before allowing spending. Your assistant may still ask for confirmation.
+
+For an existing result, use History or ask for Generations in your private Library. Open the download while signed in to the same account. If the link expires, ask for a fresh link to the same job. You do not need to generate it again.
 
 ## Read access
 
@@ -50,7 +57,7 @@ Start with the server URL or choose a read-only configuration for [Cursor](clien
 
 ## Compatibility
 
-- **ChatGPT and Codex** / Image and video generation and private retrieval have been demonstrated. ChatGPT playback was verified in a private connection.
+- **ChatGPT and Codex** / Private API connections have demonstrated image and video generation. A ChatGPT subscription connection generated a photo and a voiceover. Video generation with subscription credits is still being verified.
 - **Claude Code, Gemini CLI, VS Code, Cursor and OpenClaw** / Read operations were tested on Windows. The six generation configurations above passed isolated authorization checks. Paid generation has not been verified in each client.
 - **Claude web, Claude Desktop, macOS, Linux and mobile** / Direct end-to-end testing is pending.
 
