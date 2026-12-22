@@ -51,6 +51,12 @@ To authorize standard Cliprise credits, connect again from your client and revie
 
 For an existing result, use History or ask for Generations in your private Library. Open the download while signed in to the same account. If the link expires, ask for a fresh link to the same job. You do not need to generate it again.
 
+## Select private media
+
+Keep your existing subscription connection for text prompts. If an operation needs private files and your connection lacks permission, reconnect and select “Use private media for generation”. You choose which files to use.
+
+For supported edits, choose an eligible image or video you generated in Cliprise. For motion control or audio-to-video, choose an image first, then check the latest eligible video or audio upload and its measured duration. Ask for a price before submitting. If the file changes, select it again and request a new price. Available operations depend on your account, files and optional spending limit.
+
 ## Read access
 
 Start with the server URL or choose a read-only configuration for [Cursor](clients/cursor.json), [VS Code](clients/vscode.json), [OpenClaw](clients/openclaw.json) or [Gemini CLI](gemini-extension.json). The Gemini extension requests read access by default. In Claude web or Desktop, use **Connectors > Add custom connector** where available and review the permissions offered.
