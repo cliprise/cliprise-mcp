@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.cliprise/cliprise",
   "title": "Cliprise",
-  "description": "Browse Cliprise models and private media. Generate images and videos with approved API credits.",
-  "version": "1.0.0",
+  "description": "Browse private results and use eligible Cliprise credits for images, video and speech.",
+  "version": "1.0.1",
   "websiteUrl": "https://www.cliprise.app",
   "remotes": [
     {

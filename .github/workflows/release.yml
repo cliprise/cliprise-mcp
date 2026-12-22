@@ -16,6 +16,6 @@ jobs:
         run: |
           set -eu
           test "$(gh api repos/cliprise/cliprise-mcp/commits/main --jq .sha)" = "$GITHUB_SHA"
-          gh release create v1.0.0 --repo cliprise/cliprise-mcp --target "$GITHUB_SHA" \
-            --title "Cliprise MCP 1.0.0" \
-            --notes "Connect to Cliprise with OAuth. Choose read access or opt in to image and video generation with your own API credits. Includes settings for Codex, Claude Code, Cursor, VS Code, Gemini CLI and OpenClaw. See the [setup guide](https://github.com/cliprise/cliprise-mcp/blob/v1.0.0/README.md) for permissions, tested features and client requirements."
+          gh release create v1.0.1 --repo cliprise/cliprise-mcp --target "$GITHUB_SHA" \
+            --title "Cliprise MCP 1.0.1" \
+            --notes "Connect to Cliprise with OAuth. Choose read access or authorize image, video and speech generation with eligible Cliprise credits. Existing API authorizations retain their own balance and spending limits. Includes settings for Codex, Claude Code, Cursor, VS Code, Gemini CLI and OpenClaw. See the [setup guide](https://github.com/cliprise/cliprise-mcp/blob/v1.0.1/README.md) for permissions, tested features and client requirements."

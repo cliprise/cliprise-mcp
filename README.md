@@ -57,7 +57,7 @@ Start with the server URL or choose a read-only configuration for [Cursor](clien
 
 ## Compatibility
 
-- **ChatGPT and Codex** / Private API connections have demonstrated image and video generation. A ChatGPT subscription connection generated a photo and a voiceover. Video generation with subscription credits is still being verified.
+- **ChatGPT and Codex** / Private connections have generated images and videos using API credits. In ChatGPT, subscription credits also covered an image, a video and a voiceover. All three previews worked after reopening the conversation. Codex verified the video receipt and found the same job in History and the private Library.
 - **Claude Code, Gemini CLI, VS Code, Cursor and OpenClaw** / Read operations were tested on Windows. The six generation configurations above passed isolated authorization checks. Paid generation has not been verified in each client.
 - **Claude web, Claude Desktop, macOS, Linux and mobile** / Direct end-to-end testing is pending.
 
