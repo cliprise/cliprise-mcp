@@ -11,24 +11,26 @@ Explore image, video and voiceover options in an AI assistant with your [Clipris
 1. Choose **Read access** to explore the catalog and retrieve results, or **Generation** to create media using your Cliprise credits.
 2. Add one Cliprise configuration to your client. Merge the Cliprise entry into your settings and keep any unrelated servers.
 3. Sign in to Cliprise from your client. Check the requesting app, account and permissions. If you want generation, review the spending permission and set an optional maximum per request. Choose **Allow access and spending** only if you agree.
-4. Ask "Which Cliprise models can my account run? Do not create a job." On a generation connection, look for `list_account_models` in the tool activity.
+4. For read access, ask "Show my Cliprise History without starting a job." For generation, ask "Which Cliprise models can my account run? Do not create a job." Look for `list_account_models` in the tool activity.
 
 Never paste a password, API key, authorization link or private result URL into chat. You can review or revoke access in [Connected apps](https://mcp.cliprise.app/agent/connections).
 
 ## Generation
 
-These settings request generation permission. A previous read-only connection keeps its permissions. Authenticate the new configuration through your client to give fresh consent. Keep your client's tool approvals enabled.
+These settings request permission to check prices and generate media with eligible standard Cliprise credits. A previous read-only connection keeps its permissions. Authenticate the new configuration through your client to give fresh consent. Keep your client's tool approvals enabled.
 
 | Client | Configuration | Where to use it |
 | --- | --- | --- |
 | Codex | [TOML](generation/codex.toml) | In MCP settings, open `config.toml` and add the Cliprise server section. |
 | Claude Code | [JSON](generation/claude-code.json) | Merge the server into your project's `.mcp.json`. Open `/mcp` to authenticate. Each collaborator signs in separately. |
-| Cursor | [JSON](generation/cursor.json) | Merge into your MCP settings. Review the server in the editor and authenticate. |
-| VS Code | [JSON](generation/vscode.json) | Run **MCP: Open User Configuration** and merge the server entry. The header requests the generation option at login. |
-| Gemini CLI | [JSON](generation/gemini.json) | Add to user settings with the read-only extension disabled. Run `/mcp auth cliprise`. |
+| Cursor | [Install in Cursor](https://cursor.com/install-mcp?name=cliprise&config=eyJ1cmwiOiJodHRwczovL21jcC5jbGlwcmlzZS5hcHAvbWNwIiwiYXV0aCI6eyJDTElFTlRfSUQiOiJjbGlwcmlzZS1jdXJzb3IiLCJzY29wZXMiOlsiYmFsYW5jZTpyZWFkIiwibGlicmFyeTpyZWFkIiwiam9iczpyZWFkIiwicmVzdWx0czpyZWFkIiwib2ZmbGluZV9hY2Nlc3MiLCJxdW90ZXM6cmVhZCIsImpvYnM6Y3JlYXRlIl19fQ%3D%3D) / [JSON](generation/cursor.json) | Review the server and OAuth scopes in the editor, then authenticate. |
+| VS Code | [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522cliprise%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp.cliprise.app%252Fmcp%2522%252C%2522headers%2522%253A%257B%2522X-Cliprise-Capability%2522%253A%2522generation%2522%257D%257D) / [JSON](generation/vscode.json) | Review the editor configuration. For manual setup, run **MCP: Open User Configuration**. Keep the header that requests the generation option at login. |
+| Gemini CLI | [JSON](generation/gemini.json) | Follow the [Gemini CLI setup](#gemini-cli) to opt in separately. |
 | OpenClaw | [JSON](generation/openclaw.json) | Merge into your private, single-user configuration. Run `openclaw mcp login cliprise` on the same computer as the browser. The example uses a local OAuth return on port 8989. |
 
-In ChatGPT, use the generation-enabled Cliprise connection where available. If your workspace supports custom MCP servers, add the server URL above and choose OAuth. Check that the consent includes generation. Availability depends on your client, plan and workspace. The directory application is still in draft.
+Review the server settings before installing. If you already have a Cliprise entry, compare it with the JSON first. See the [Cursor install guide](https://cursor.com/docs/mcp/install-links) or [VS Code install guide](https://code.visualstudio.com/api/extension-guides/ai/mcp) for details.
+
+In ChatGPT, use the generation-enabled Cliprise connection where available. If your workspace supports custom MCP servers, add the server URL above and choose OAuth. Check that the consent includes generation. Availability depends on your client, plan and workspace. Cliprise 1.0.0 was submitted to the ChatGPT directory on 22 December 2026. It is in review and has not been published.
 
 ### Try it
 
@@ -59,13 +61,34 @@ For supported edits, choose an eligible image or video you generated in Cliprise
 
 ## Read access
 
-Start with the server URL or choose a read-only configuration for [Cursor](clients/cursor.json), [VS Code](clients/vscode.json), [OpenClaw](clients/openclaw.json) or [Gemini CLI](gemini-extension.json). The Gemini extension requests read access by default. In Claude web or Desktop, use **Connectors > Add custom connector** where available and review the permissions offered.
+Start with the server URL or choose a read-only configuration for [Cursor](clients/cursor.json), [VS Code](clients/vscode.json), [OpenClaw](clients/openclaw.json) or [Gemini CLI](gemini-extension.json). The permissions shown when you sign in determine what your assistant can do.
+
+### Claude web and Desktop
+
+[Claude Free](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp) allows one custom connector. If Cliprise is already listed, open it to check the connection.
+
+1. Open [Plugins](https://claude.ai/plugins). Choose **Add custom connector** from the **+** menu.
+2. Enter `https://mcp.cliprise.app/mcp` and set the name to **Cliprise**. Choose **OAuth** and **Claude's OAuth client (CIMD)** if prompted. Leave the client ID and secret fields blank.
+3. Choose **Add**. If prompted, select **Connect**. Sign in to Cliprise and review the permissions. Enable Cliprise in the chat's connector menu if needed.
+
+The tested connection has four read permissions covering API credit balance, Library, job history and results. It cannot spend credits. Standard-credit generation remains unverified on both clients.
+
+### Gemini CLI
+
+The [Gemini CLI extension](gemini-extension.json) requests read access only. To opt in to generation with standard Cliprise credits, use the separate [generation settings](generation/gemini.json).
+
+1. If the read-only extension is enabled, run `gemini extensions disable cliprise` in your terminal.
+2. Merge the `cliprise` entry into `mcpServers` in `~/.gemini/settings.json`. Preserve the other entries.
+3. Restart Gemini CLI and run `/mcp auth cliprise`. Check that the consent page offers generation and review your spending limit before approving.
+
+See Google's [Gemini CLI extension guide](https://geminicli.com/docs/extensions/reference/) and [MCP settings](https://geminicli.com/docs/tools/mcp-server/). These instructions apply to Gemini CLI. They do not establish support in the Gemini web or mobile apps.
 
 ## Compatibility
 
 - **ChatGPT and Codex** / Private connections have generated images and videos using API credits. In ChatGPT, subscription credits also covered an image, a video and a voiceover. All three previews worked after reopening the conversation. Codex verified the video receipt and found the same job in History and the private Library.
 - **Claude Code, Gemini CLI, VS Code, Cursor and OpenClaw** / Read operations were tested on Windows. The six generation configurations above passed isolated authorization checks. Paid generation has not been verified in each client.
-- **Claude web, Claude Desktop, macOS, Linux and mobile** / Direct end-to-end testing is pending.
+- **Claude Free** / Claude web read the API credit balance and job history. On Windows, Claude Desktop searched the catalog, listed jobs and returned a private MP4 link in a new chat using the same connection. Some files remain available only in the private Library.
+- **macOS, Linux and mobile** / Direct end-to-end testing is pending.
 
 ## Publisher
 

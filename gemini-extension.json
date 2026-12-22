@@ -1,7 +1,7 @@
 {
   "name": "cliprise",
   "version": "1.0.0",
-  "description": "Browse Cliprise models, API credits, Library, activity and private MCP results.",
+  "description": "Browse Cliprise models, your Library, job history and private results with read-only access. Generation requires a separate setup and consent.",
   "mcpServers": {
     "cliprise": {
       "httpUrl": "https://mcp.cliprise.app/mcp",
