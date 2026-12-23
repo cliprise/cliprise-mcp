@@ -22,11 +22,11 @@ These settings request permission to check prices and generate media with eligib
 | Client | Configuration | Where to use it |
 | --- | --- | --- |
 | Codex | [TOML](generation/codex.toml) | In MCP settings, open `config.toml` and add the Cliprise server section. |
-| Claude Code | [JSON](generation/claude-code.json) | Merge the server into your project's `.mcp.json`. Open `/mcp` to authenticate. Each collaborator signs in separately. |
+| Claude Code | [JSON](generation/claude-code.json) | Merge the server into your project's `.mcp.json`. Use `/mcp` in Claude Code or run [`claude mcp login cliprise`](https://code.claude.com/docs/en/mcp#authenticate-from-the-command-line) in the project terminal. Each collaborator signs in separately. |
 | Cursor | [Install in Cursor](https://cursor.com/install-mcp?name=cliprise&config=eyJ1cmwiOiJodHRwczovL21jcC5jbGlwcmlzZS5hcHAvbWNwIiwiYXV0aCI6eyJDTElFTlRfSUQiOiJjbGlwcmlzZS1jdXJzb3IiLCJzY29wZXMiOlsiYmFsYW5jZTpyZWFkIiwibGlicmFyeTpyZWFkIiwiam9iczpyZWFkIiwicmVzdWx0czpyZWFkIiwib2ZmbGluZV9hY2Nlc3MiLCJxdW90ZXM6cmVhZCIsImpvYnM6Y3JlYXRlIl19fQ%3D%3D) / [JSON](generation/cursor.json) | Review the server and OAuth scopes in the editor, then authenticate. |
 | VS Code | [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522cliprise%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp.cliprise.app%252Fmcp%2522%252C%2522headers%2522%253A%257B%2522X-Cliprise-Capability%2522%253A%2522generation%2522%257D%257D) / [JSON](generation/vscode.json) | Review the editor configuration. For manual setup, run **MCP: Open User Configuration**. Keep the header that requests the generation option at login. |
 | Gemini CLI | [JSON](generation/gemini.json) | Follow the [Gemini CLI setup](#gemini-cli) to opt in separately. |
-| OpenClaw | [JSON](generation/openclaw.json) | Merge into your private, single-user configuration. Run `openclaw mcp login cliprise` on the same computer as the browser. The example uses a local OAuth return on port 8989. |
+| OpenClaw | [JSON](generation/openclaw.json) | Merge into your private, single-user configuration. For [standalone sign-in](https://docs.openclaw.ai/cli/mcp/transports), run `openclaw mcp login cliprise` on the same computer as the browser. The example uses a local OAuth return on port 8989. |
 
 Review the server settings before installing. If you already have a Cliprise entry, compare it with the JSON first. See the [Cursor install guide](https://cursor.com/docs/mcp/install-links) or [VS Code install guide](https://code.visualstudio.com/api/extension-guides/ai/mcp) for details.
 
@@ -47,7 +47,11 @@ The VS Code button uses a browser redirect to open the desktop app. If the edito
 
 ### Check your permissions
 
+Keep the terminal open until the client confirms sign-in. If the browser says **Connection unavailable**, check the connection in the client first. If it still needs authentication, start a fresh sign-in from the same client and profile. Use the new browser tab and the same Cliprise account.
+
 Look for `get_cliprise_balance` and `quote_generation` to check standard credit prices. If Codex or another client offers only `get_api_balance` and catalog tools, that connection can read API credits but cannot submit a job. A quoted price applies to one request. Review the separate spending limit when granting access.
+
+To check the connection without spending Cliprise credits, ask “Check my standard balance and quote one square Z Image of a ceramic cup. Do not generate anything.” A quote alone creates no job. Your assistant's own usage terms still apply.
 
 ### Try it
 
@@ -120,7 +124,7 @@ Open the private result link while signed in to the same Cliprise account. Choos
 
 ### Gemini CLI
 
-The [Gemini CLI extension](gemini-extension.json) requests read access only. To opt in to generation with standard Cliprise credits, use the separate [generation settings](generation/gemini.json).
+The [Cliprise listing in the Gemini CLI gallery](https://geminicli.com/extensions/?name=cliprisecliprise-mcp) describes the [read-only extension](gemini-extension.json). To opt in to generation with standard Cliprise credits, use the separate [generation settings](generation/gemini.json).
 
 1. If the read-only extension is enabled, run `gemini extensions disable cliprise` in your terminal.
 2. Merge the `cliprise` entry into `mcpServers` in `~/.gemini/settings.json`. Preserve the other entries.
@@ -133,7 +137,7 @@ See Google's [Gemini CLI extension guide](https://geminicli.com/docs/extensions/
 ## Compatibility
 
 - **ChatGPT and Codex** / Private connections have generated images and videos using API credits. In ChatGPT, subscription credits also covered an image, a video and a voiceover. All three previews worked after reopening the conversation. Codex verified the video receipt and found the same job in History and the private Library.
-- **Claude Code, Gemini CLI, VS Code, Cursor and OpenClaw** / Read operations were tested on Windows. The six generation configurations above passed isolated authorization checks. Paid generation has not been verified in each client.
+- **Codex CLI, Claude Code, Gemini CLI Core, VS Code Desktop, Cursor Web and standalone OpenClaw** / All six returned a live price for Z Image using standard Cliprise credits. These checks stopped at the quote. They did not test paid generation or media delivery.
 - **Claude Free** / Claude on the web quoted and generated a private image with standard credits. We verified the PNG download, History and Library. Claude Desktop on Windows used the same connection to confirm the completed job and remaining balance.
 - **macOS, Linux and mobile** / Direct end-to-end testing is pending.
 
