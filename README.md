@@ -32,6 +32,23 @@ Review the server settings before installing. If you already have a Cliprise ent
 
 In ChatGPT, use the generation-enabled Cliprise connection where available. If your workspace supports custom MCP servers, add the server URL above and choose OAuth. Check that the consent includes generation. Availability depends on your client, plan and workspace. Cliprise 1.0.0 was submitted to the ChatGPT directory on 22 December 2026. It is in review and has not been published.
 
+### Cursor on the web
+
+The install button above opens the editor. Cloud Agents use a [separate sign-in](https://docs.grok.com/build/agents-window/mcp). In [Cursor Plugins](https://cursor.com/dashboard/plugins), choose **Create** → **Custom MCP** for your own account. If Cliprise is already listed, use that entry.
+
+1. Choose **HTTP**, name the server `cliprise` and enter `https://mcp.cliprise.app/mcp`.
+2. Set the OAuth client ID to `cliprise-cursor`. Leave the client secret and custom headers empty.
+3. Open [your MCP servers](https://cursor.com/dashboard/plugins/mcp), select **Authenticate** and review the permissions. Cancel if spending is offered and you only want read access.
+4. Check for **Connected** and make sure **cliprise** is selected in the agent's MCP menu. Check the available tools before requesting a quote.
+
+### VS Code Desktop
+
+The VS Code button uses a browser redirect to open the desktop app. If the editor at vscode.dev reports **Failed to fetch**, open VS Code Desktop and use the settings above. Keep browser protections enabled. Finish Cliprise sign-in in the browser, then check **MCP: List Servers** in the desktop app. Copilot Chat has its own sign-in.
+
+### Check your permissions
+
+Look for `get_cliprise_balance` and `quote_generation` to check standard credit prices. If Codex or another client offers only `get_api_balance` and catalog tools, that connection can read API credits but cannot submit a job. A quoted price applies to one request. Review the separate spending limit when granting access.
+
 ### Try it
 
 - **Get a price** / "Quote a portrait photo of a ceramic vase in soft daylight. Do not start a job."
