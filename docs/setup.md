@@ -95,12 +95,14 @@ The Cursor installation button opens the editor. Cloud Agents use a [separate si
 2. Set the OAuth client ID to `cliprise-cursor`. Leave the client secret and custom headers empty.
 3. Open [your MCP servers](https://cursor.com/dashboard/plugins/mcp), select **Authenticate** and review the permissions. Cancel if spending is offered and you only want read access.
 4. Check for **Connected** and make sure **cliprise** is selected in the agent's MCP menu. Check the available tools before requesting a quote.
+5. Use **Ask** to check a price. Switch to **Agent** to create media. If the image does not appear in chat, request a private link to the completed job. Do not generate it again.
 
 ## VS Code
 
 1. Use [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522cliprise%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp.cliprise.app%252Fmcp%2522%252C%2522headers%2522%253A%257B%2522X-Cliprise-Capability%2522%253A%2522generation%2522%257D%257D) for generation. For manual setup, run **MCP: Open User Configuration** from the Command Palette.
 2. Merge the Cliprise entry under `servers`. The [generation settings](../generation/vscode.json) include the `X-Cliprise-Capability` header. The [basic settings](../clients/vscode.json) let the editor discover scopes and **can also request generation**. If you only need read access and the screen offers spending, cancel.
 3. Review the server, authenticate and select Cliprise in a chat that supports tools. The editor and Copilot may have separate access controls.
+4. Check for a tool approval dialog when reading status or retrieving a result. If the job is processing, check its status again without submitting another request.
 
 If vscode.dev reports **Failed to fetch**, open VS Code Desktop. Keep browser protections enabled. If the server is stopped, open [MCP: List Servers](https://code.visualstudio.com/docs/agents/run/manage-mcp-servers), select **cliprise** and choose **Start Server**. Complete sign-in in the browser and confirm the server is running in the desktop app.
 
@@ -152,15 +154,17 @@ If the price is missing, [check your permissions](help.md#i-can-browse-but-i-can
 | Claude web | OAuth, quote, image generation, standard credit charge, private download, Library and History | Video and speech generation |
 | Claude Desktop on Windows | The web session's completed job and remaining balance | Starting a new job on Desktop |
 | ChatGPT | Private image, video and voiceover generation with standard credits, playback after reopening | Public directory access |
-| Codex CLI and Desktop | Both discovered 13 tools and 40 models on the tested standard profile. The CLI checked a live price. Earlier API credit tests covered creation and retrieval. | Live creation with the standard configuration |
-| Claude Code | Standard balance, live quote and a session check after expiry. Earlier tests retrieved a JPEG and a private video link. | Standard credit generation |
-| Cursor | Web chat returned a standard catalog and live quote. The Windows editor returned catalog results. | Standard credit generation and delivery |
-| VS Code Desktop | Standard balance, models, History, Library and a live quote | Copilot Chat, generation and delivery |
-| Gemini CLI Core | Standard balance, live quote and a session check after expiry. Earlier tests retrieved existing JPEG and MP4 files. | Standard credit generation and delivery |
-| Standalone OpenClaw | Standard balance and a live quote. A second read check succeeded after one discovery failure. Earlier tests retrieved existing JPEG and MP4 files. | Standard credit generation and delivery |
+| Codex CLI and Desktop | Both found the generation tools. The CLI generated a private image and retrieved the original twice. | Generating in the Desktop interface |
+| Claude Code | Generated an image, reopened it and retrieved the full PNG through the native client. | Rendering in every terminal |
+| Cursor | Web Agent generated an image in a conversation. Two result reads returned the same file size and checksum. The Windows editor discovered models. | Inline image display and generation from the Windows editor |
+| VS Code Desktop | The editor’s native MCP tools created an image and returned the same preview twice. | Copilot Chat |
+| Gemini CLI Core | Generated a private image and retrieved the original twice. | Gemini web and mobile apps |
+| Standalone OpenClaw | Generated a private image and retrieved the original twice. | Other OpenClaw interfaces |
 
-On 23 December 2026, the tested Claude Code, Gemini CLI Core and standalone OpenClaw profiles each exposed 13 tools and 40 models. Each returned an executable Z Image quote and reopened after the short access token expired without asking the user to sign in again. These checks cover one renewal interval. The available model count depends on your account and operation.
+On 23 December 2026 we tested Codex CLI, Claude Code, Cursor Web, VS Code Desktop, Gemini CLI Core and standalone OpenClaw on Windows. Each quoted and charged 2 standard Cliprise credits for one square Z Image. Each job appeared in generation history and in **Library → Generations** in its originating client. The six original PNGs measured 1024 × 1024 pixels. A client can resize the preview. Use the private original for downloads.
 
-All six standard-credit price checks stopped before submitting a generation job. Client tests used Windows. Full macOS, Linux and mobile coverage is pending. Your assistant may provide a private link when it cannot play a format inline.
+The six profiles showed 40 models that work without reference media. The catalog covered 53 models and 71 operations. The other 31 operations require compatible media and permission to use it. A model can support multiple operations. Your available choices depend on your account, permissions and inputs.
+
+Claude Code, Gemini CLI Core and standalone OpenClaw also reopened after the short access token expired without asking the user to sign in again. These checks cover one renewal interval. Full macOS, Linux and mobile coverage is pending.
 
 [Try a creative brief](prompts.md) · [Troubleshooting](help.md) · [Developer reference](developers.md)

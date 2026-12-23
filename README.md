@@ -109,11 +109,12 @@ The Cliprise catalog covered **53 models and 71 operations** in December 2026. T
 | Claude web | Quoted and generated a photo with standard credits. Confirmed the private PNG download, History and Library. |
 | Claude Desktop on Windows | Opened the same job and checked the remaining balance. |
 | ChatGPT | A private integration generated an image, a video and a voiceover with standard credits. All three reopened in chat. The public listing is under review. |
-| Codex CLI and Desktop | Verified standard credits, available models and generation tools. The CLI returned a live quote. Earlier API credit tests created images and video. |
-| Cursor Web and VS Code Desktop | Both returned live quotes with standard credits. Cursor Web did so in chat. |
-| Claude Code, Gemini CLI Core and standalone OpenClaw | All three returned a live price and reopened the same profile after the access token expired. OpenClaw needed a second connection check. |
+| Codex CLI | Generated and reopened a private PNG. Codex Desktop also discovered the generation tools. |
+| Cursor Web | Agent mode generated a private image in chat. The result was available through the tool. Inline display varies. |
+| VS Code Desktop | Generated an image through the editor’s MCP tools and reopened the preview. Copilot Chat was not tested. |
+| Claude Code, Gemini CLI Core and standalone OpenClaw | Each generated a private PNG and retrieved the same result twice. |
 
-The six standard-credit checks in Codex CLI, Cursor Web, VS Code Desktop, Claude Code, Gemini CLI Core and standalone OpenClaw stopped at a Z Image quote. These checks did not submit jobs or spend Cliprise credits.
+On 23 December 2026 each of these six clients created one square Z Image for **2 standard Cliprise credits**. Each job appeared in the account’s generation history and in the connected client’s **Library → Generations**. Ask for the current price before you create yours.
 
 See [client testing and limitations](docs/setup.md#tested-capabilities) for details. Inline playback depends on the client. A private download link may appear instead.
 
