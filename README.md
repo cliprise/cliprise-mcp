@@ -61,7 +61,31 @@ For supported edits, choose an eligible image or video you generated in Cliprise
 
 ## Read access
 
-Start with the server URL or choose a read-only configuration for [Cursor](clients/cursor.json), [VS Code](clients/vscode.json), [OpenClaw](clients/openclaw.json) or [Gemini CLI](gemini-extension.json). The permissions shown when you sign in determine what your assistant can do.
+For read access, use the [Cursor](clients/cursor.json), [OpenClaw](clients/openclaw.json) or [Gemini CLI](gemini-extension.json) read profile. Review the permissions at sign-in. If the screen offers spending and you only want to read, cancel.
+
+The [basic VS Code settings](clients/vscode.json) let the editor discover permissions. **VS Code can request generation even with the basic settings.** If the server is stopped, open [MCP: List Servers](https://code.visualstudio.com/docs/agents/run/manage-mcp-servers), select **cliprise** and choose **Start Server**. If prompted, review the account and permissions before continuing. Signing in to an editor or Copilot is separate from authorizing Cliprise.
+
+Use OpenClaw on a private, single-user installation. A shared Gateway can expose the connected account to other users. For Cursor or Grok Build, check the editor sign-in separately if chat is unavailable.
+
+### Claude Code
+
+Run `claude --version` in the same terminal you use for the project. Claude Code 2.1.346 preserved the [configured OAuth scopes](https://code.claude.com/docs/en/mcp#restrict-oauth-scopes) in our Windows checks. Version 1.0.72 accepted the settings through `mcp add-json` but dropped the scopes. Use a version that preserves them. For read access, set the Cliprise entry in `.mcp.json` as follows.
+
+```json
+{
+  "mcpServers": {
+    "cliprise": {
+      "type": "http",
+      "url": "https://mcp.cliprise.app/mcp",
+      "oauth": {
+        "scopes": "balance:read library:read jobs:read results:read offline_access"
+      }
+    }
+  }
+}
+```
+
+For spending access, use the [generation profile](generation/claude-code.json) instead. Open `/mcp` to authenticate and review the permissions. Each collaborator needs a separate Cliprise login.
 
 ### Claude web and Desktop
 
@@ -84,6 +108,8 @@ The [Gemini CLI extension](gemini-extension.json) requests read access only. To 
 1. If the read-only extension is enabled, run `gemini extensions disable cliprise` in your terminal.
 2. Merge the `cliprise` entry into `mcpServers` in `~/.gemini/settings.json`. Preserve the other entries.
 3. Restart Gemini CLI and run `/mcp auth cliprise`. Check that the consent page offers generation and review your spending limit before approving.
+
+If Gemini CLI warns that `httpUrl` is deprecated, version 0.73.0 also accepts `"url": "https://mcp.cliprise.app/mcp", "type": "http"` in place of `"httpUrl": "https://mcp.cliprise.app/mcp"` inside the server entry. Keep `trust` set to `false` and preserve the OAuth fields. Both forms worked with the same read permissions. Leave working installations unchanged.
 
 See Google's [Gemini CLI extension guide](https://geminicli.com/docs/extensions/reference/) and [MCP settings](https://geminicli.com/docs/tools/mcp-server/). These instructions apply to Gemini CLI. They do not establish support in the Gemini web or mobile apps.
 
