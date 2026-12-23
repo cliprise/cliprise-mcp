@@ -71,7 +71,11 @@ Start with the server URL or choose a read-only configuration for [Cursor](clien
 2. Enter `https://mcp.cliprise.app/mcp` and set the name to **Cliprise**. Choose **OAuth** and **Claude's OAuth client (CIMD)** if prompted. Leave the client ID and secret fields blank.
 3. Choose **Add**. If prompted, select **Connect**. Sign in to Cliprise and review the permissions. Enable Cliprise in the chat's connector menu if needed.
 
-The tested connection has four read permissions covering API credit balance, Library, job history and results. It cannot spend credits. Standard-credit generation remains unverified on both clients.
+To generate from text, review **Allow paid generation** and set a per-request limit if you want one. Leave private media access off unless you need reference files. An existing read-only connection needs fresh consent for spending. Refreshing the tools alone keeps the original permissions.
+
+If Claude says Cliprise is connected but cannot find its tools, open **+ → Plugins** in the chat and select **Cliprise**. Wait for the tools to load. Try “Check my standard Cliprise credits and the price of one square Z Image. Do not generate anything.” Review the quote before asking Claude to proceed.
+
+Open the private result link while signed in to the same Cliprise account. Choose **Download PNG** for an image delivered in that format. If the link expires, ask Claude to retrieve the same job again without generating another image.
 
 ### Gemini CLI
 
@@ -87,7 +91,7 @@ See Google's [Gemini CLI extension guide](https://geminicli.com/docs/extensions/
 
 - **ChatGPT and Codex** / Private connections have generated images and videos using API credits. In ChatGPT, subscription credits also covered an image, a video and a voiceover. All three previews worked after reopening the conversation. Codex verified the video receipt and found the same job in History and the private Library.
 - **Claude Code, Gemini CLI, VS Code, Cursor and OpenClaw** / Read operations were tested on Windows. The six generation configurations above passed isolated authorization checks. Paid generation has not been verified in each client.
-- **Claude Free** / Claude web read the API credit balance and job history. On Windows, Claude Desktop searched the catalog, listed jobs and returned a private MP4 link in a new chat using the same connection. Some files remain available only in the private Library.
+- **Claude Free** / Claude on the web quoted and generated a private image with standard credits. We verified the PNG download, History and Library. Claude Desktop on Windows used the same connection to confirm the completed job and remaining balance.
 - **macOS, Linux and mobile** / Direct end-to-end testing is pending.
 
 ## Publisher
